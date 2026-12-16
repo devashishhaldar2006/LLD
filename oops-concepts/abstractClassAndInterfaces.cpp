@@ -97,6 +97,14 @@ public:
 
 int main(){
 
+    // Create a SportsCar object dynamically, calling its constructor with
+    // "Ford" as the brand and "Mustang" as the model. `new` returns the
+    // object's address; assigning it to `Car*` is an upcast, since SportsCar
+    // derives from Car. The pointer exposes the Car interface, while calls to
+    // virtual methods (such as startEngine) run SportsCar's implementations.
+    // Because this uses `new`, the object must eventually be released with
+    // `delete myCar` (as done below); deleting through Car* is safe because
+    // Car has a virtual destructor.
     Car* myCar=new SportsCar("Ford","Mustang");
 
     myCar->startEngine();
